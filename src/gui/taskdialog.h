@@ -20,6 +20,7 @@ private:
     QLineEdit *m_title;
     QTextEdit *m_description;
     QComboBox *m_priority;
+    QComboBox *m_status;
     QDateEdit *m_dueDate;
     Task m_task;
 
