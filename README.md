@@ -99,6 +99,7 @@ ctest --test-dir build --output-on-failure
 - [Автоматические тесты](docs/TESTING.md)
 - [Черновик пояснительной записки](docs/PROJECT_REPORT.md)
 - [Подготовка к защите и вопросы](docs/DEFENSE_GUIDE.md)
+- [План презентации](docs/PRESENTATION_PLAN.md)
 
 ## Статус проекта
 
