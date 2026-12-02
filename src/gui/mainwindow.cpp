@@ -112,10 +112,11 @@ void MainWindow::createUi()
     overview->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
     sideLayout->addWidget(overview);
 
-    auto *allTasks = new QLabel(QStringLiteral("☷   Все задачи"), sidebar);
-    allTasks->setObjectName("navItem");
+    auto *allTasks = new QPushButton(QStringLiteral("☷   Все задачи"), sidebar);
+    allTasks->setObjectName("navButton");
     allTasks->setMinimumHeight(40);
-    allTasks->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+    allTasks->setCursor(Qt::PointingHandCursor);
+    allTasks->setFlat(true);
     sideLayout->addWidget(allTasks);
     sideLayout->addStretch();
 
@@ -227,7 +228,8 @@ void MainWindow::createUi()
         QLabel#brandName { color: white; font-size: 19px; font-weight: 700; }
         QLabel#sideCaption { color: #8190aa; font-size: 9px; font-weight: 700; padding-left: 7px; }
         QLabel#activeNavItem { color: white; background: #2b3c5a; border-radius: 8px; padding-left: 10px; font-weight: 600; }
-        QLabel#navItem { color: #b7c3d7; padding-left: 10px; }
+        QPushButton#navButton { color: #b7c3d7; background: transparent; border: none; border-radius: 8px; padding: 0 10px; text-align: left; font-weight: 500; }
+        QPushButton#navButton:hover { color: white; background: #2b3c5a; }
         QLabel#sidebarTip { color: #aab8cf; background: #22324d; border: 1px solid #30415f; border-radius: 9px; padding: 12px; font-size: 10px; }
         QLabel#eyebrow { color: #71809a; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
         QLabel#pageTitle { color: #172033; font-size: 25px; font-weight: 750; }
@@ -258,6 +260,12 @@ void MainWindow::createUi()
     connect(m_filter, qOverload<int>(&QComboBox::currentIndexChanged),
             this, &MainWindow::refreshTable);
     connect(m_table, &QTableWidget::cellDoubleClicked, this, &MainWindow::editTask);
+    connect(allTasks, &QPushButton::clicked, this, [this] {
+        m_search->clear();
+        m_filter->setCurrentIndex(0);
+        m_table->clearSelection();
+        m_table->setFocus();
+    });
 }
 
 void MainWindow::refreshTable()
