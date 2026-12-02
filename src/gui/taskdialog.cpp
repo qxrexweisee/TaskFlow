@@ -29,6 +29,8 @@ TaskDialog::TaskDialog(QWidget *parent) : QDialog(parent)
     m_description->setFixedHeight(110);
     m_priority = new QComboBox(this);
     m_priority->addItems({QStringLiteral("Низкий"), QStringLiteral("Средний"), QStringLiteral("Высокий")});
+    m_status = new QComboBox(this);
+    m_status->addItems({QStringLiteral("Новая"), QStringLiteral("В процессе"), QStringLiteral("Выполнена")});
     m_dueDate = new QDateEdit(QDate::currentDate(), this);
     m_dueDate->setCalendarPopup(true);
     m_dueDate->setDisplayFormat(QStringLiteral("dd.MM.yyyy"));
@@ -39,6 +41,7 @@ TaskDialog::TaskDialog(QWidget *parent) : QDialog(parent)
     form->addRow(QStringLiteral("Название *"), m_title);
     form->addRow(QStringLiteral("Описание"), m_description);
     form->addRow(QStringLiteral("Приоритет"), m_priority);
+    form->addRow(QStringLiteral("Статус"), m_status);
     form->addRow(QStringLiteral("Срок выполнения"), m_dueDate);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
@@ -57,6 +60,8 @@ void TaskDialog::setTask(const Task &task)
     m_description->setPlainText(task.description);
     m_priority->setCurrentIndex(task.priority == Task::Priority::Low ? 0
                                 : task.priority == Task::Priority::Medium ? 1 : 2);
+    m_status->setCurrentIndex(task.status == Task::Status::New ? 0
+                              : task.status == Task::Status::InProgress ? 1 : 2);
     m_dueDate->setDate(task.dueDate.isValid() ? task.dueDate : QDate::currentDate());
 }
 
@@ -67,6 +72,8 @@ Task TaskDialog::task() const
     result.description = m_description->toPlainText().trimmed();
     result.priority = m_priority->currentIndex() == 0 ? Task::Priority::Low
         : m_priority->currentIndex() == 1 ? Task::Priority::Medium : Task::Priority::High;
+    result.status = m_status->currentIndex() == 0 ? Task::Status::New
+        : m_status->currentIndex() == 1 ? Task::Status::InProgress : Task::Status::Completed;
     result.dueDate = m_dueDate->date();
     return result;
 }
