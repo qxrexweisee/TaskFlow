@@ -42,14 +42,7 @@ TaskDialog::TaskDialog(QWidget *parent) : QDialog(parent)
     form->addRow(QStringLiteral("Срок выполнения"), m_dueDate);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, this);
-    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        if (m_title->text().trimmed().isEmpty()) {
-            QMessageBox::warning(this, QStringLiteral("Не заполнено название"),
-                                 QStringLiteral("Введите название задачи."));
-            return;
-        }
-        accept();
-    });
+    connect(buttons, &QDialogButtonBox::accepted, this, &TaskDialog::validateAndAccept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     auto *layout = new QVBoxLayout(this);
@@ -76,4 +69,15 @@ Task TaskDialog::task() const
         : m_priority->currentIndex() == 1 ? Task::Priority::Medium : Task::Priority::High;
     result.dueDate = m_dueDate->date();
     return result;
+}
+
+
+void TaskDialog::validateAndAccept()
+{
+    if (m_title->text().trimmed().isEmpty()) {
+        QMessageBox::warning(this, QStringLiteral("Не заполнено название"),
+                             QStringLiteral("Введите название задачи."));
+        return;
+    }
+    accept();
 }
