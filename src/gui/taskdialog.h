@@ -16,13 +16,13 @@ public:
     void setTask(const Task &task);
     Task task() const;
 
-private slots:
-    void validateAndAccept();
-
 private:
     QLineEdit *m_title;
     QTextEdit *m_description;
     QComboBox *m_priority;
     QDateEdit *m_dueDate;
     Task m_task;
+
+private slots:
+    void validateAndAccept();
 };
