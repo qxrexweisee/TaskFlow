@@ -21,13 +21,6 @@ private:
     int selectedTaskId() const;
     void saveTasks();
 
-private slots:
-    void refreshTable();
-    void addTask();
-    void editTask();
-    void deleteTask();
-    void completeTask();
-
     TaskManager m_manager;
     QTableWidget *m_table = nullptr;
     QLineEdit *m_search = nullptr;
@@ -36,4 +29,11 @@ private slots:
     QLabel *m_activeLabel = nullptr;
     QLabel *m_completedLabel = nullptr;
     QString m_dataPath;
+
+private slots:
+    void refreshTable();
+    void addTask();
+    void editTask();
+    void deleteTask();
+    void completeTask();
 };
