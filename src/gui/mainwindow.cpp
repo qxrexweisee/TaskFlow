@@ -16,6 +16,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QStandardPaths>
+#include <QStyle>
 #include <QStackedWidget>
 #include <QTableWidget>
 #include <QTableWidgetItem>
