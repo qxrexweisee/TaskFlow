@@ -97,6 +97,8 @@ ctest --test-dir build --output-on-failure
 - [Архитектура и описание модулей](docs/ARCHITECTURE.md)
 - [Сборка в Windows 10/11](docs/BUILD_WINDOWS.md)
 - [Автоматические тесты](docs/TESTING.md)
+- [Черновик пояснительной записки](docs/PROJECT_REPORT.md)
+- [Подготовка к защите и вопросы](docs/DEFENSE_GUIDE.md)
 
 ## Статус проекта
 
