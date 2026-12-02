@@ -9,20 +9,24 @@ class QComboBox;
 class QLabel;
 
 class MainWindow : public QMainWindow {
+    Q_OBJECT
+
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
 private:
     void createUi();
-    void refreshTable();
     void refreshStatistics();
+    int selectedTaskId() const;
+    void saveTasks();
+
+private slots:
+    void refreshTable();
     void addTask();
     void editTask();
     void deleteTask();
     void completeTask();
-    int selectedTaskId() const;
-    void saveTasks();
 
     TaskManager m_manager;
     QTableWidget *m_table = nullptr;
