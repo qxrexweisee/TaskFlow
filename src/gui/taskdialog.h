@@ -9,10 +9,15 @@ class QComboBox;
 class QDateEdit;
 
 class TaskDialog : public QDialog {
+    Q_OBJECT
+
 public:
     explicit TaskDialog(QWidget *parent = nullptr);
     void setTask(const Task &task);
     Task task() const;
+
+private slots:
+    void validateAndAccept();
 
 private:
     QLineEdit *m_title;
