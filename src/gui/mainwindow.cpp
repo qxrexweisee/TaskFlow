@@ -250,13 +250,14 @@ void MainWindow::createUi()
         QLabel#bottomHint { color: #8a96a8; font-size: 9px; }
     )");
 
-    connect(addButton, &QPushButton::clicked, this, [this] { addTask(); });
-    connect(editButton, &QPushButton::clicked, this, [this] { editTask(); });
-    connect(deleteButton, &QPushButton::clicked, this, [this] { deleteTask(); });
-    connect(doneButton, &QPushButton::clicked, this, [this] { completeTask(); });
-    connect(m_search, &QLineEdit::textChanged, this, [this] { refreshTable(); });
-    connect(m_filter, &QComboBox::currentIndexChanged, this, [this] { refreshTable(); });
-    connect(m_table, &QTableWidget::cellDoubleClicked, this, [this] { editTask(); });
+    connect(addButton, &QPushButton::clicked, this, &MainWindow::addTask);
+    connect(editButton, &QPushButton::clicked, this, &MainWindow::editTask);
+    connect(deleteButton, &QPushButton::clicked, this, &MainWindow::deleteTask);
+    connect(doneButton, &QPushButton::clicked, this, &MainWindow::completeTask);
+    connect(m_search, &QLineEdit::textChanged, this, &MainWindow::refreshTable);
+    connect(m_filter, qOverload<int>(&QComboBox::currentIndexChanged),
+            this, &MainWindow::refreshTable);
+    connect(m_table, &QTableWidget::cellDoubleClicked, this, &MainWindow::editTask);
 }
 
 void MainWindow::refreshTable()
